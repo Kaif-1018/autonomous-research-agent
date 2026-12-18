@@ -98,12 +98,12 @@ test('polls queued and running stages, renders results safely, and downloads Mar
 
   await page.getByText('Search results', { exact: true }).click()
   await expect(page.getByText('<b>Search output</b>', { exact: true })).toBeVisible()
-  await page.getByText('Extracted source content').click()
+  await page.getByText('Source evidence', { exact: true }).click()
   await expect(page.getByText('Extracted output')).toBeVisible()
   const downloaded = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Download Markdown' }).click()
   const download = await downloaded
-  expect(download.suggestedFilename()).toBe('research-report.md')
+  expect(download.suggestedFilename()).toBe('deep-brief-report.md')
   expect(await readFile(await download.path(), 'utf8')).toBe(report)
 
   await page.clock.runFor(4500)

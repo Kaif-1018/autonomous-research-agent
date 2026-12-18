@@ -30,7 +30,7 @@ h1, h2, h3, p { margin: 0; }
 .topbar { border-bottom: 1px solid #342921; }
 .topbar-inner { display: flex; align-items: center; min-height: 70px; }
 .wordmark { display: flex; align-items: center; font-size: 1.12rem; font-weight: 750; letter-spacing: -.04em; }
-.wordmark > span:last-child { color: var(--accent); }
+.wordmark-accent { color: var(--accent); }
 .brand-icon {
   display: grid;
   place-items: center;

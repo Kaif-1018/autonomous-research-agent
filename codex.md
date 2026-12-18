@@ -54,11 +54,11 @@ React is now the web interface. FastAPI exposes progress from the same four-stag
 
 **Done when:** The documented setup works, tests and build pass, and real integration is checked or its absence explicitly recorded.
 
-**Verification:** The production build, 10 backend tests, and seven Playwright tests passed. The production frontend also completed a run through the Vite proxy and FastAPI with stubbed provider calls. The live OpenAI and Tavily run was skipped because neither credential was configured. Streamlit was retired after these checks.
+**Verification:** The production build, 10 backend tests, and seven Playwright tests passed. The production frontend also completed a run through the Vite proxy and FastAPI with stubbed provider calls. The live run was skipped because neither provider credential was configured. Streamlit was retired after these checks.
 
 ## Constraints
 
-- Never expose OpenAI or Tavily keys in frontend code, responses, or logs. Do not commit `.env` files.
+- Never expose Groq or Tavily keys in frontend code, responses, or logs. Do not commit `.env` files.
 - Preserve research behavior and CLI support. Do not claim the critic independently verifies sources: it only receives the report.
 - Keep API contracts and TypeScript types aligned. Treat server stage order as authoritative and stop polling after a terminal state.
 - Do not introduce authentication, a database, deployment infrastructure, or a queue service in this migration. Decide on these separately for public or multi-user deployment.

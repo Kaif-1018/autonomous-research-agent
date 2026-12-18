@@ -3,7 +3,7 @@ import { stages, type ResearchRun, type StageStatus } from '../lib/api'
 
 export const stageDetails = {
   search: { title: 'Search', description: 'Find relevant web sources', icon: Search },
-  reader: { title: 'Read', description: 'Extract content from a source', icon: BookOpen },
+  reader: { title: 'Read', description: 'Select source evidence', icon: BookOpen },
   writer: { title: 'Write', description: 'Draft a report with citations', icon: FileText },
   critic: { title: 'Review', description: 'Score the report and give feedback', icon: ClipboardCheck },
 }

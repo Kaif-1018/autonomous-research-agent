@@ -25,7 +25,7 @@ function downloadMarkdown(content: string) {
   const url = URL.createObjectURL(new Blob([content], { type: 'text/markdown;charset=utf-8' }))
   const link = document.createElement('a')
   link.href = url
-  link.download = 'research-report.md'
+  link.download = 'deep-brief-report.md'
   document.body.append(link)
   link.click()
   link.remove()
@@ -67,7 +67,7 @@ export default function Results({ run }: { run: ResearchRun }) {
         )}
         {reader !== null && (
           <details className="panel">
-            <summary><BookOpen aria-hidden="true" size={17} /> Extracted source content <ChevronDown aria-hidden="true" size={17} /></summary>
+            <summary><BookOpen aria-hidden="true" size={17} /> Source evidence <ChevronDown aria-hidden="true" size={17} /></summary>
             <pre>{reader}</pre>
           </details>
         )}

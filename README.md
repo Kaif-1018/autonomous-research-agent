@@ -1,6 +1,6 @@
-# ResearchMind · Autonomous Multi-Agent Research Platform
+# Deep Brief · Autonomous Multi-Agent Research Platform
 
-ResearchMind turns a topic into a cited research report and critique. The **React** interface shows progress and results from the **FastAPI** backend. The Python pipeline uses **LangChain**, **OpenAI (GPT-4o-mini)**, and **Tavily Search**.
+Deep Brief turns a topic into a cited research report and critique. The **React** interface shows progress and results from the **FastAPI** backend. The Python pipeline uses **LangChain**, **Groq (GPT-OSS 120B)**, and **Tavily Search**.
 
 ---
 
@@ -8,8 +8,8 @@ ResearchMind turns a topic into a cited research report and critique. The **Reac
 
 The system executes a 4-stage collaborative multi-agent pipeline designed to automate comprehensive web research and structured report generation:
 
-1. **Search Agent** uses Tavily to gather web sources and snippets on the requested topic.
-2. **Reader Agent** selects a relevant source and extracts page text with Beautiful Soup.
+1. **Search Agent** uses Tavily to gather web sources, snippets, and available page text on the requested topic.
+2. **Read stage** selects a page excerpt from those results and falls back to a labeled search snippet when page text is unavailable.
 3. **Writer Chain** turns the findings into a report with an introduction, key findings, conclusion, and sources.
 4. **Critic Chain** scores the report and suggests improvements based on the report text. It does not independently verify claims against the sources.
 
@@ -20,13 +20,13 @@ The system executes a 4-stage collaborative multi-agent pipeline designed to aut
 ### 1. Prerequisites
 - Python 3.10 or higher
 - Node.js 22.12 or higher and npm for the React frontend
-- **OpenAI API Key**: [Get an OpenAI key](https://platform.openai.com/api-keys)
+- **Groq API Key**: [Get a Groq key](https://console.groq.com/keys)
 - **Tavily API Key**: [Get a free Tavily key](https://tavily.com)
 
 ### 2. Configure Environment Variables
 Create a `.env` file in the project root using [.env.example](.env.example). Use your own keys for a live research run. Keep the file out of version control and any frontend configuration.
 ```env
-OPENAI_API_KEY=your_openai_api_key_here
+GROQ_API_KEY=your_groq_api_key_here
 TAVILY_API_KEY=your_tavily_api_key_here
 ```
 
@@ -102,6 +102,6 @@ npm.cmd test
 npm.cmd run build
 ```
 
-If Chrome is already installed, set `$env:RESEARCHMIND_TEST_BROWSER='chrome'` before `npm.cmd test` to use it instead of installing Chromium. The suite starts its own Vite server on port 5190 and intercepts the research API.
+If Chrome is already installed, set `$env:DEEP_BRIEF_TEST_BROWSER='chrome'` before `npm.cmd test` to use it instead of installing Chromium. The suite starts its own Vite server on port 5190 and intercepts the research API.
 
 To check the live integration, configure both provider keys, start the API and frontend, and submit a topic such as "Solar energy storage". Check that all four stages complete and inspect the report, its source links, and the Markdown download.

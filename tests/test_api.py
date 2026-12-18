@@ -55,7 +55,7 @@ class ResearchApiTests(unittest.TestCase):
             return "source text"
 
         with (
-            patch("pipeline._search", return_value="search results"),
+            patch("pipeline._search", return_value=("search results", [])),
             patch("pipeline._read", side_effect=read),
             patch("pipeline._write", return_value="report"),
             patch("pipeline._critique", return_value="feedback"),
@@ -89,7 +89,7 @@ class ResearchApiTests(unittest.TestCase):
 
     def test_failure_preserves_outputs_and_hides_provider_error(self):
         with (
-            patch("pipeline._search", return_value="search results"),
+            patch("pipeline._search", return_value=("search results", [])),
             patch("pipeline._read", side_effect=RuntimeError("private provider details")),
             patch("pipeline._write") as writer,
         ):
@@ -109,7 +109,7 @@ class ResearchApiTests(unittest.TestCase):
         def search(topic):
             if not release_workers.wait(timeout=5):
                 raise TimeoutError("Workers were not released by the test.")
-            return topic
+            return topic, []
 
         with (
             patch("pipeline._search", side_effect=search),

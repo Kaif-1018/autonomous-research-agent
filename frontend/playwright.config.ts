@@ -6,7 +6,7 @@ export default defineConfig({
   testDir: './tests',
   use: {
     baseURL: url,
-    channel: process.env.RESEARCHMIND_TEST_BROWSER || undefined,
+    channel: process.env.DEEP_BRIEF_TEST_BROWSER || undefined,
   },
   webServer: {
     command: 'npm run dev -- --port 5190',

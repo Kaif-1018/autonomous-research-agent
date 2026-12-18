@@ -56,7 +56,7 @@ export default function App() {
         <div className="shell topbar-inner">
           <div className="wordmark">
             <span className="brand-icon"><Orbit aria-hidden="true" size={22} /></span>
-            Research<span>Mind</span>
+            <span>Deep <span className="wordmark-accent">Brief</span></span>
           </div>
         </div>
       </header>
