@@ -1,6 +1,7 @@
 from collections.abc import AsyncIterator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
+from pathlib import Path
 from threading import Lock
 from typing import Literal
 from uuid import uuid4
@@ -9,6 +10,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 from pipeline import ResearchStageError, Stage, StageEvent, run_research_pipeline
@@ -126,6 +128,10 @@ def create_app() -> FastAPI:
             if run is None:
                 raise HTTPException(status_code=404, detail="Research run not found.")
             return run.model_copy(deep=True)
+
+    frontend_dist = Path(__file__).resolve().parent / "frontend" / "dist"
+    if (frontend_dist / "index.html").is_file():
+        application.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")
 
     return application
 
